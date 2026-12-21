@@ -271,19 +271,15 @@ resetSourcesButton.addEventListener('click', () => {
   renderSourceFields();
 });
 
-async function init() {
-  try {
-    const response = await fetch('news.json');
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    originalData = await response.json();
-    data = applyOverrides();
-    render();
-  } catch {
-    cover.innerHTML = '<p class="loading">Не удалось загрузить news.json. Запустите локальный сервер из папки newspaper.</p>';
-    hint.textContent = 'Проверьте путь к news.json и перезагрузите страницу.';
+function init() {
+  if (!window.NEWSPAPER_DATA) {
+    cover.innerHTML = '<p class="loading">Не удалось загрузить news.js.</p>';
+    hint.textContent = 'Проверьте наличие news.js рядом с index.html.';
+    return;
   }
+  originalData = copyData(window.NEWSPAPER_DATA);
+  data = applyOverrides();
+  render();
 }
 
 init();
