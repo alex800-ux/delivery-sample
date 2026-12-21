@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вечерний вестник — цифровая газета</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="desk">
+    <header class="toolbar" aria-label="Управление газетой">
+      <button id="toggle-view" class="tool-button" type="button" disabled>Развернуть газету</button>
+      <button id="fullscreen" class="tool-button" type="button">На весь экран</button>
+      <button id="edit-sources" class="tool-button" type="button" disabled>Источники</button>
+    </header>
+
+    <main id="newspaper" class="newspaper" data-view="cover">
+      <section id="cover" class="paper cover" aria-label="Первая страница">
+        <p class="loading">Набираем номер…</p>
+      </section>
+      <section id="spread" class="paper spread" aria-label="Разворот газеты"></section>
+    </main>
+
+    <p id="hint" class="hint">Загрузка номера…</p>
+    <noscript>Для работы читалки нужен JavaScript.</noscript>
+  </div>
+
+  <dialog id="sources-dialog" class="sources-dialog" aria-labelledby="sources-title">
+    <form id="sources-form">
+      <h2 id="sources-title">Редактирование источников</h2>
+      <p class="dialog-note">Правки сохраняются в этом браузере. Сам номер и статьи хранятся в news.json.</p>
+      <div id="sources-fields" class="sources-fields"></div>
+      <div class="dialog-actions">
+        <button id="reset-sources" class="tool-button" type="button">Сбросить</button>
+        <button id="cancel-sources" class="tool-button" type="button">Отмена</button>
+        <button class="tool-button primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
